@@ -48,7 +48,8 @@ function Home() {
     <main>
       <header className="border-b border-line">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-          <a href="#top" className="font-serif text-lg text-fg">
+          <a href="#top" className="inline-flex min-h-11 items-center gap-2 font-serif text-lg text-fg">
+            <img src="/logo.png" alt="" className="h-10 w-auto" />
             Stronex<span className="text-gold">Bible</span>
           </a>
           <a
