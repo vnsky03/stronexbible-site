@@ -16,7 +16,7 @@ export const Route = createRootRoute({
         content:
           "Настольная программа для изучения Библии без сети: модули My Bible и BibleQuote, словари, симфонии, комментарии, атласы, номера Стронга и синтаксис.",
       },
-      { name: "theme-color", content: "#16130f" },
+      { name: "theme-color", content: "#07070b" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -27,7 +27,7 @@ export const Route = createRootRoute({
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,450&family=Noto+Serif+Hebrew:wght@500;600&family=Outfit:wght@400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+Hebrew:wght@500;600&display=swap",
       },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },

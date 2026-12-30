@@ -5,6 +5,8 @@ import { StudyWindow } from "@/components/study-window";
 
 const REPO = "https://github.com/kamikoto8383/StronexBible";
 
+const SHELLS = ["01", "02", "03", "04", "05", "06"];
+
 const BUILD = `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j"$(nproc)"`;
 
@@ -46,59 +48,58 @@ export const Route = createFileRoute("/")({ component: Home });
 function Home() {
   return (
     <main>
-      <header className="border-b border-line">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-          <a href="#top" className="inline-flex min-h-11 items-center gap-2 font-serif text-lg text-fg">
-            <img src="/logo.png" alt="" className="h-10 w-auto" />
-            Stronex<span className="text-gold">Bible</span>
+      <header>
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5">
+          <a href="#top" className="inline-flex min-h-11 items-center gap-2.5">
+            <img src="/logo.png" alt="" className="h-8 w-auto" />
+            <span className="text-[11px] font-semibold tracking-[0.22em] text-fg uppercase">
+              StronexBible
+            </span>
           </a>
           <a
             href={REPO}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-11 items-center gap-1 font-sans text-sm text-quiet transition-colors hover:text-fg"
+            className="inline-flex min-h-11 items-center gap-1 text-[11px] font-medium tracking-[0.18em] text-quiet uppercase transition-colors hover:text-fg"
           >
             GitHub
-            <ArrowUpRight className="size-4" aria-hidden="true" />
+            <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </a>
         </div>
       </header>
 
       <div id="top" className="mx-auto max-w-6xl px-5">
-        <section className="grid items-end gap-10 py-14 sm:py-20 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:py-24">
-          <div className="border-s border-gold ps-5">
-            <p className="font-sans text-sm text-gold">Альфа · Linux · офлайн</p>
-            <h1 className="mt-3 font-serif text-4xl leading-tight text-fg sm:text-5xl">
-              Писание крупно. Разбор — рядом.
-            </h1>
-            <p className="mt-5 max-w-xl font-serif text-lg leading-relaxed text-quiet sm:text-xl">
-              Настольная программа для изучения Библии. Модули BibleQuote,
-              параллельные переводы, номера Стронга, синтаксис стиха, словари
-              и комментарии — без сети.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="#install"
-                className="inline-flex min-h-11 items-center rounded-md bg-gold px-5 font-sans font-medium text-gold-ink transition-transform duration-150 ease-out active:scale-[0.96]"
-              >
-                Как поставить
-              </a>
-              <a
-                href={REPO}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-11 items-center rounded-md border border-line px-5 font-sans text-fg transition-transform duration-150 ease-out hover:border-quiet active:scale-[0.96]"
-              >
-                Исходный код
-              </a>
-            </div>
-          </div>
+        <section className="pt-8 pb-12 sm:pt-14 sm:pb-16">
+          <p className="text-[11px] font-medium tracking-[0.2em] text-quiet uppercase">Linux · офлайн</p>
+          <h1 className="mt-4 max-w-4xl text-[2.35rem] leading-[0.92] font-extrabold tracking-[-0.04em] text-fg uppercase sm:text-6xl lg:text-7xl">
+            Писание крупно.
+            <span className="mt-1 block text-violet">Разбор рядом.</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-sm leading-relaxed text-quiet sm:text-base">
+            Настольная программа для изучения Библии. Модули My Bible и BibleQuote — без сети.
+          </p>
+        </section>
+
+        <section className="pb-14 sm:pb-20">
           <StudyWindow />
+        </section>
+
+        <section id="cards" className="pb-16 sm:pb-24">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {SHELLS.map((n) => (
+              <li key={n} className="overflow-hidden rounded-2xl border border-line bg-desk">
+                <div className="aspect-[16/10] bg-panel" />
+                <div className="px-4 py-4">
+                  <p className="text-[10px] font-medium tracking-[0.18em] text-quiet uppercase">{n}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section id="features" className="pb-16 sm:pb-24">
           <div className="max-w-2xl">
-            <h2 className="font-serif text-3xl text-fg sm:text-4xl">Что уже есть в альфе</h2>
+            <h2 className="font-serif text-3xl font-extrabold tracking-[-0.04em] text-fg uppercase sm:text-4xl">Что уже есть в альфе</h2>
             <p className="mt-3 font-serif text-lg leading-relaxed text-quiet">
               Окно на экране выше — тихая модель рабочего стола. В самой программе
               панели плотнее: история чтения, менеджер модулей, закладки и несколько
@@ -124,9 +125,9 @@ function Home() {
         </section>
 
         <section id="install" className="pb-16 sm:pb-24">
-          <div className="rounded-lg bg-parchment px-5 py-8 text-script sm:px-10 sm:py-10">
+          <div className="rounded-2xl border border-line bg-desk px-5 py-8 text-fg sm:px-10 sm:py-10">
             <p className="font-sans text-sm text-script/70">Linux · Qt 6 · C++17</p>
-            <h2 className="mt-2 font-serif text-3xl sm:text-4xl">Поставить на свой стол</h2>
+            <h2 className="mt-2 font-serif text-3xl font-extrabold tracking-[-0.04em] uppercase sm:text-4xl">Поставить на свой стол</h2>
             <p className="mt-4 max-w-2xl font-serif text-lg leading-relaxed">
               Исходники открыты. Нужны CMake 3.16 и Qt 6. Готовый пакет для Mint и
               Ubuntu ставится одной командой, если файл .deb уже скачан.
@@ -184,7 +185,7 @@ function Command({ label, command }: { label: string; command: string }) {
   }
 
   return (
-    <div className="min-w-0 rounded-md bg-parchment-deep p-4">
+    <div className="min-w-0 rounded-xl border border-line bg-panel p-4">
       <div className="flex items-center justify-between gap-3">
         <p className="font-sans text-sm text-script/70">{label}</p>
         <button

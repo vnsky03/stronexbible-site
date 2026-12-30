@@ -75,7 +75,7 @@ export function StudyWindow() {
   const lemma = LEMMAS[active];
 
   return (
-    <figure className="overflow-hidden rounded-lg border border-line bg-desk shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
+    <figure className="overflow-hidden rounded-2xl border border-line bg-desk">
       <figcaption className="sr-only">
         Учебное окно Бытие 1:1: текст Синодального перевода и синтаксис стиха.
       </figcaption>
