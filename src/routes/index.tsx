@@ -105,7 +105,14 @@ function Home() {
               книг сразу.
             </p>
           </div>
-          <ul className="mt-10 grid gap-x-14 sm:grid-cols-2">
+          <div className="mt-10 border-t border-line py-8">
+            <p className="font-sans text-sm text-gold">Возможности</p>
+            <p className="mt-3 font-serif text-3xl text-fg sm:text-4xl">Модули My Bible, BibleQuote</p>
+            <p className="mt-3 font-serif text-xl leading-relaxed text-quiet">
+              Поддержка словарей, симфоний, комментариев, атласов
+            </p>
+          </div>
+          <ul className="grid gap-x-14 sm:grid-cols-2">
             {POINTS.map((point) => (
               <li key={point.n} className="border-t border-line py-6">
                 <p className="font-sans text-sm text-gold">{point.n}</p>
@@ -156,7 +163,7 @@ function Home() {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 font-sans text-sm text-quiet sm:flex-row sm:items-center sm:justify-between">
           <p>StronexBible · альфа для Linux</p>
-          <p>Офлайн. Модули BibleQuote. GPL-3.0.</p>
+          <p>Офлайн. My Bible и BibleQuote. GPL-3.0.</p>
         </div>
       </footer>
     </main>
